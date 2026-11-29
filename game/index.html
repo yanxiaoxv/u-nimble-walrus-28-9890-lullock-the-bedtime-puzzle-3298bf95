@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lullock — a bedtime puzzle that dims you to sleep</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles/lullock.css">
+</head>
+<body>
+<canvas id="game" aria-label="Lullock: drag the eight pieces of a night scene home, turning each one upright, while the scene slowly dims"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+
+<button id="mute" type="button" aria-pressed="false">Sound: on</button>
+
+<section id="title" aria-labelledby="title-heading">
+  <div class="title-card">
+    <p class="eyebrow">a bedtime puzzle</p>
+    <h1 id="title-heading">Lullock</h1>
+    <p class="lede">One slow puzzle. One night scene, in eight pieces.
+      Turn each piece home, and the room dims and quiets with you.</p>
+    <p class="how">Drag a piece home. Click it, or press Q / E, to turn it.
+      There is no score, no timer, nothing to lose — just wind down,
+      and a few slow breaths at the end.</p>
+    <button id="begin" type="button">Begin, gently</button>
+    <p class="fine">Sound starts soft when you begin. Headphones help, silence is fine too.</p>
+  </div>
+</section>
+
+<button id="again" type="button" hidden>Begin another night</button>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

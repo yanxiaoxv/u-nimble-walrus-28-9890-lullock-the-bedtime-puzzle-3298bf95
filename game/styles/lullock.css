@@ -1,0 +1,166 @@
+/* Lullock's page chrome: one quiet card, two soft buttons. The puzzle itself is
+   painted on the canvas; this is only the doorway in and the way back out.
+   Radii follow the nested-surface rule (outer = inner + padding), depth comes from
+   layered shadows rather than borders, and hover only applies where a pointer can
+   hover. */
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0d1122;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  display: block;
+  touch-action: none;
+}
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+button {
+  font-family: Georgia, "Times New Roman", serif;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#mute {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 3;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: rgba(233, 228, 214, 0.08);
+  color: #b9bdd1;
+  font-size: 14px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+#title {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(5, 7, 18, 0.42);
+  overscroll-behavior: contain;
+}
+
+#title[hidden] {
+  display: none;
+}
+
+.title-card {
+  max-width: 560px;
+  padding: 40px 44px 36px;
+  border-radius: 28px;
+  border: 1px solid transparent;
+  background: rgba(19, 24, 48, 0.92);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 40px rgba(0, 0, 0, 0.45);
+  color: #e9e4d6;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 13px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #b9bdd1;
+}
+
+#title-heading {
+  margin: 0 0 16px;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+}
+
+.lede {
+  margin: 0 0 14px;
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+.how {
+  margin: 0 0 26px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #b9bdd1;
+}
+
+#begin {
+  padding: 14px 34px 13px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: #d8c9a3;
+  color: #191d2e;
+  font-size: 18px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.fine {
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: #b9bdd1;
+}
+
+#again {
+  position: fixed;
+  left: 50%;
+  bottom: 64px;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: rgba(233, 228, 214, 0.1);
+  color: #e9e4d6;
+  font-size: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+#again[hidden] {
+  display: none;
+}
+
+button:focus-visible {
+  outline: 2px solid #d8c9a3;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  #begin:hover {
+    background: #e4d6b4;
+  }
+
+  #mute:hover,
+  #again:hover {
+    background: rgba(233, 228, 214, 0.18);
+  }
+}
+
+@media (max-width: 640px) {
+  .title-card {
+    padding: 28px 24px 24px;
+  }
+
+  #title-heading {
+    font-size: 42px;
+  }
+}
